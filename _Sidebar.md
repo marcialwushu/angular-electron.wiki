@@ -6,3 +6,4 @@
 - [Compiling and Start](https://github.com/marcialwushu/angular-electron/wiki/Compiling-and-Start)
 - [Accessing file system](https://github.com/marcialwushu/angular-electron/wiki/Accessing-file-system)
 - [Using IPC in Angular](https://github.com/marcialwushu/angular-electron/wiki/Using-IPC-in-Angular)
+- [Conclusion](https://github.com/marcialwushu/angular-electron/wiki/Conclusion)
