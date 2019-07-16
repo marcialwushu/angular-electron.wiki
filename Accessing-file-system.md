@@ -36,4 +36,22 @@ The answer is called inter-process communication. It is a method the operating s
 
 In our case, the main process has to communicate with the browser process and vice versa.
 
+## Using electron IPC
 
+Now, IPC sounds highly technical and complicated and it really is.
+
+Luckily, electron provides a convenient way of implementing this using simple JavaScript methods.
+
+There are two different parts we will use for this. One for the main process and on for our angular application.
+
+## Setting up IPC in the main process
+
+The first part is the one for the main process and called ipcMain.
+
+To use it, we import it at the beginning of our main.ts file.
+
+TS | electron/main.ts
+--|-----------------
+```
+import { app, BrowserWindow, ipcMain } from 'electron'
+```
