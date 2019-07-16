@@ -47,3 +47,33 @@ class FileService {
   }
 }
 ```
+
+You might notice that we are importing IpcRenderer at the top. That is just the type and does not contain the actual logic.
+
+## The getFiles method
+
+Now that we have our ipc-object, we can start communicating with our main process.
+
+We do so by creating a method called getFiles that handles all the IPC communication for us and gives back the result.
+
+TS | src/app/file.service.ts
+---|------------------------
+```ts 
+async getFiles() {
+    return new Promise<string[]>((resolve, reject) => {
+      this.ipc.once("getFilesResponse", (event, arg) => {
+        resolve(arg);
+      });
+      this.ipc.send("getFiles");
+    });
+  }
+```
+Again, we are defining a listener that is listening on the “getFilesResponse” channel. Because we do so by using the “once” method, it will unsubscribe itself after the first message.
+
+Only after that, we send a request message on the channel “getFiles” to our main process.
+
+Please be aware that this is a small example that should not be used in production as it can result in the application waiting forever if the main process does not respond. A production-ready function would need some type of timeout.
+
+Also, you would probably give every request an id, to identify which request got what answer.
+
+Finally, you can use that service now anywhere in your application just like a normal service.
