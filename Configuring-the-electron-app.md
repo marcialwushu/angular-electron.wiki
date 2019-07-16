@@ -51,3 +51,11 @@ import * as url from 'url'
 
 ```
 
+Afterward, we create a variable that will hold a reference to the browser window. This is the window electron spawns to host our angular application.
+
+TS | electron/main.ts 
+---| ----------------
+```ts
+| let win: BrowserWindow
+
+```
