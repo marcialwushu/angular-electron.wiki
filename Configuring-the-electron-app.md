@@ -55,7 +55,7 @@ Afterward, we create a variable that will hold a reference to the browser window
 
 TS | electron/main.ts 
 ---| ----------------
-```ts
-| let win: BrowserWindow
+|```ts
+ let win: BrowserWindow
 
 ```
