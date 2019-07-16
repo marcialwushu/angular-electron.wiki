@@ -59,3 +59,33 @@ TS | electron/main.ts
  let win: BrowserWindow
 
 ```
+
+Next, we register some listeners on the app object we imported above. These listeners will let us know when the application is ready to go.
+
+TS | electron/main.ts 
+---| ----------------
+```ts
+app.on('ready', createWindow)
+
+app.on('activate', () => {
+  if (win === null) {
+    createWindow()
+  }
+})
+
+```
+The second listener for the “activate”-event is only required for macOS applications, as these behave a little bit differently.
+
+## The application window
+
+Now we need to implement the createWindow function we called before.
+
+This function will create a new electron window to host our angular application. In the background, this window is just a chrome-tab. This is why the class to create a new window is called BrowserWindow.
+
+
+```ts
+function createWindow() {
+  win = new BrowserWindow({ width: 800, height: 600 })
+}
+
+```
