@@ -52,6 +52,33 @@ To use it, we import it at the beginning of our main.ts file.
 
 TS | electron/main.ts
 --|-----------------
-```
+```ts
 import { app, BrowserWindow, ipcMain } from 'electron'
 ```
+
+In this example, we want to listen to messages from the browser window. To do that we use ipcMain to notify us when a new message arrived.
+
+Because we are not interested in every message, we also specify a so-called channel. Basically, channels are a way to organize messages by topic.
+
+In our case, we listen to messages on a channel called “getFiles”.
+
+TS | electron/main.ts
+--|-----------------
+```ts
+ipcMain.on('getFiles', (event, arg) => {})
+```
+
+We are following an idea called remote procedure calls (RPC) here by calling the channel like a function we later “call” remotely from our angular application.
+
+Inside of the callback, we then get the required information using the node.js API and send back the response on a different channel called “getFilesResponse”.
+
+TS | electron/main.ts
+--|-----------------
+```ts
+ipcMain.on('getFiles', (event, arg) => {
+  const files = fs.readdirSync(__dirname)
+  win.webContents.send('getFilesResponse', files)
+})
+```
+
+That’s already it for the main process. Now we have to call our remote function from our angular application.
