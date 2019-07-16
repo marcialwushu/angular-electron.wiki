@@ -82,10 +82,59 @@ Now we need to implement the createWindow function we called before.
 
 This function will create a new electron window to host our angular application. In the background, this window is just a chrome-tab. This is why the class to create a new window is called BrowserWindow.
 
-
+TS | electron/main.ts 
+---| ----------------
 ```ts
 function createWindow() {
   win = new BrowserWindow({ width: 800, height: 600 })
 }
 
 ```
+
+Inside of the BrowserWindow constructor, we define the dimensions of the new window. You can also start the application in fullscreen-mode like this:
+
+TS | electron/main.ts 
+---| ----------------
+```ts
+function createWindow() {
+  win = new BrowserWindow({ fullscreen: true })
+}
+
+```
+
+## Spawning the angular application in electron
+
+Next, we need to fill our new browser window with content: Our angular app.
+
+To do that the browser window provides a method called loadUrl.
+
+We use this method to load the index.html of our (already build) angular application. The build output (when we call ng build) typically is located in a directory called dist in the project root.
+
+Since angular 6 there is an additional sub-folder called like the project itself. In this case, it is “angular-electron”.
+
+TS | electron/main.ts 
+---| ----------------
+```ts
+function createWindow() {
+  win = new BrowserWindow({ width: 800, height: 600 })
+
+  win.loadURL(
+    url.format({
+      pathname: path.join(__dirname, `/../../dist/angular-electron/index.html`),
+      protocol: 'file:',
+      slashes: true,
+    })
+  )
+
+  win.webContents.openDevTools()
+
+  win.on('closed', () => {
+    win = null
+  })
+}
+
+```
+
+We also add a function call to open the chrome dev-tools at the start. It’s up to you if you want that and you definitely want to remove that when you ship the application.
+
+Also, we added an event listener to the window close event. Again, this is a special case required for macOS applications.
