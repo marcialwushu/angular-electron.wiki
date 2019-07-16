@@ -2,3 +2,4 @@
 
 - [Angular Electron](https://github.com/marcialwushu/angular-electron/wiki)
 - [Setup](https://github.com/marcialwushu/angular-electron/wiki/Setup)
+- [Configuring](https://github.com/marcialwushu/angular-electron/wiki/Configuring-the-electron-app)
