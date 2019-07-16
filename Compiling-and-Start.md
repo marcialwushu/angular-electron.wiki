@@ -28,3 +28,18 @@ While we are at it, we also need to tell electron the entry point of our electro
 
 ```
 
+That script first compiles our angular application using ng build.
+
+Afterward, it compiles every typescript file inside of our electron folder.
+
+Finally, it starts the electron application using the package.json at the projects’ root.
+
+We can now start our app using npm:
+
+```
+npm run electron
+
+```
+
+Congratulations, you have created and launched your first electron application!
+
