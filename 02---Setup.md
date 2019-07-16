@@ -26,3 +26,30 @@ ng new angular-electron
 
 angular-electron will be the name of our project. This will become important later.
 
+## Adding electron to the project
+
+Afterward, we need to install electron itself.
+
+To do that, we switch to the projects root directory and add it to the project as dev-dependency like so:
+
+```
+npm i -D electron
+
+```
+
+Why is it just a dev-dependency?
+
+Because we don’t want it to be included in our app itself. We only need it at build-time to build the desktop app.
+
+## Installing types
+
+Because we will be using TypeScript for our angular application as well as in our electron-files, we need to add the corresponding type definitions to our project.
+
+We can do so using npm again:
+
+```
+npm i -D @types/electron
+
+```
+
+Because types are irrelevant for the running application, we add it as dev-dependency, as well.
