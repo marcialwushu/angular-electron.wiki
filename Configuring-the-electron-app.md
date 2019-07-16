@@ -34,3 +34,20 @@ The only thing we need to change is the module property. It has to be “commonj
 }
 
 ```
+
+## Fire up the application
+
+Now it’s time to fill the main.ts with some code.
+
+First, we import the required dependencies:
+
+TS | electron/main.ts 
+---| ----------------
+
+```ts
+import { app, BrowserWindow } from 'electron'
+import * as path from 'path'
+import * as url from 'url'
+
+```
+
