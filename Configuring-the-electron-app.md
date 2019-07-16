@@ -1,0 +1,36 @@
+![](https://malcoded.com/static/03d5c6c56dc35c258e4061f64b342cff/47484/angular-build-banner.webp)
+
+# Configuring the electron app
+
+For now, we will leave the angular app as it is and focus on starting it inside of electron.
+
+To do that, create a new directory called electron inside of the projects root directory. We will use that folder to place all electron-related files inside.
+
+Afterward, make a new file and call it “main.ts” inside of the electron folder. This file will be the main starting point of our electron application.
+
+Finally, create a new tsconfig.json file inside of the directory. We need that file to compile the TypeScript file into JavaScript one.
+
+The content of that file looks quite similar to the one used in the angular application. In fact, I did copy it from there…
+
+The only thing we need to change is the module property. It has to be “commonjs” instead of “es2015”. For simplicity, I have also changed the ourDir to just dist. The whole file looks like this:
+
+```json
+
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist",
+    "sourceMap": true,
+    "declaration": false,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "target": "es5",
+    "typeRoots": ["node_modules/@types"],
+    "lib": ["es2018", "dom"]
+  }
+}
+
+```
