@@ -1,6 +1,6 @@
 # Angular Electron
 
-- [Angular Electron](https://github.com/marcialwushu/angular-electron/wiki)
+- [Angular Electron](https://github.com/marcialwushu/angular-electron/wiki/Angular-Desktop-Apps)
 - [Setup](https://github.com/marcialwushu/angular-electron/wiki/Setup)
 - [Configuring](https://github.com/marcialwushu/angular-electron/wiki/Configuring-the-electron-app)
 - [Compiling and Start](https://github.com/marcialwushu/angular-electron/wiki/Compiling-and-Start)
